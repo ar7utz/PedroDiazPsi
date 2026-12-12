@@ -1,0 +1,1 @@
+<p class="flex items-center gap-3 text-sm font-bold uppercase tracking-[.14em]"><span class="h-px w-6 shrink-0 bg-current"></span>{{ $slot }}</p>
