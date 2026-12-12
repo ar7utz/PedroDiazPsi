@@ -13,7 +13,19 @@
   @if ($isArea)
     <textarea id="{{ $id }}" name="{{ $name }}" rows="{{ $def['type'] === 'lines' ? 5 : 3 }}" class="field resize-y" aria-invalid="{{ $error ? 'true' : 'false' }}">{{ $value }}</textarea>
   @else
-    <input id="{{ $id }}" name="{{ $name }}" type="{{ $def['type'] === 'email' ? 'email' : 'text' }}" value="{{ $value }}" class="field" aria-invalid="{{ $error ? 'true' : 'false' }}">
+    <input
+      id="{{ $id }}"
+      name="{{ $name }}"
+      type="{{ $key === 'contato.phone' ? 'tel' : ($def['type'] === 'email' ? 'email' : 'text') }}"
+      value="{{ $value }}"
+      class="field"
+      aria-invalid="{{ $error ? 'true' : 'false' }}"
+      @if ($key === 'contato.phone')
+        inputmode="numeric"
+        autocomplete="tel"
+        data-mask="phone-br"
+      @endif
+    >
   @endif
   @if ($error)
     <p class="mt-2 text-sm font-medium text-danger">{{ $error }}</p>

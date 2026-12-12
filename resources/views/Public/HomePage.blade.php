@@ -11,7 +11,7 @@
     <p class="copy mt-6 max-w-[460px]">{{ content('hero.text') }}</p>
     <div class="mt-8 flex flex-wrap gap-3">
       <a target="_blank" href="{{ $whats }}" class="btn bg-mahogany text-paper hover:bg-[#38231f]">{{ content('hero.btn_primary') }} <x-icon name="diagonal" /></a>
-      <a target="_blank" href="#sobre" class="btn border border-mahogany/40 text-mahogany hover:bg-beige">{{ content('hero.btn_secondary') }} <x-icon /></a>
+      <a href="#sobre" class="btn border border-mahogany/40 text-mahogany hover:bg-beige">{{ content('hero.btn_secondary') }} <x-icon /></a>
     </div>
   </div>
   <figure class="relative min-w-0">

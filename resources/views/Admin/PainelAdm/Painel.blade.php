@@ -73,6 +73,30 @@
 
 @push('scripts')
 <script>
+  // Máscara para celular
+  document.querySelectorAll('[data-mask="phone-br"]').forEach((input) => {
+    const formatPhone = (value) => {
+      const digits = value.replace(/\D/g, '').slice(0, 11);
+
+      if (digits.length <= 2) {
+        return digits ? `(${digits}` : '';
+      }
+
+      const areaCode = digits.slice(0, 2);
+      const subscriber = digits.slice(2);
+      const prefixLength = digits.length > 10 ? 5 : 4;
+      const prefix = subscriber.slice(0, prefixLength);
+      const suffix = subscriber.slice(prefixLength);
+
+      return `(${areaCode}) ${prefix}${suffix ? `-${suffix}` : ''}`;
+    };
+
+    input.value = formatPhone(input.value);
+    input.addEventListener('input', () => {
+      input.value = formatPhone(input.value);
+    });
+  });
+
   // Prévia de imagem, "remover / voltar ao padrão" e estado "Salvando..."
   document.querySelectorAll('[data-upload]').forEach((box) => {
     const file = box.querySelector('input[type=file]');
